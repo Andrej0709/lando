@@ -574,11 +574,39 @@
     }
   };
 
+  // Film grain baked into each scene, so it costs nothing once rasterised.
+  function grain(id) {
+    return `<filter id="${id}gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+      <rect width="400" height="500" filter="url(#${id}gr)" opacity=".22" style="mix-blend-mode:overlay"/>`;
+  }
+
   function art(kind, seed, o) {
     const id = 'ar' + ++uid;
     const R = rng((seed || 1) * 97 + kind.length * 13);
     const fn = SCENES[kind] || SCENES.studio;
-    return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${fn(R, id, o || {})}</svg>`;
+    return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${fn(R, id, o || {})}${grain(id)}</svg>`;
+  }
+
+  // Rasterise once: an <img> backed by a blob URL is decoded and cached by the
+  // browser, so scrolling/transforming it never re-renders thousands of nodes.
+  const imgCache = new Map();
+  function toImg(svg, key, cls) {
+    let url = key && imgCache.get(key);
+    if (!url) {
+      url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+      if (key) imgCache.set(key, url);
+    }
+    return `<img${cls ? ` class="${cls}"` : ''} src="${url}" alt="" decoding="async" draggable="false">`;
+  }
+
+  function artImg(kind, seed, o) {
+    const key = 'a:' + kind + ':' + seed + ':' + JSON.stringify(o || {});
+    return imgCache.has(key) ? toImg(null, key) : toImg(art(kind, seed, o), key);
+  }
+
+  function helmetImg(livery, seed, cls) {
+    const key = 'h:' + livery + ':' + seed;
+    return imgCache.has(key) ? toImg(null, key, cls || 'helmet-img') : toImg(helmetSVG(livery, seed), key, cls || 'helmet-img');
   }
 
   /* ---------- misc vector marks ---------- */
@@ -596,5 +624,5 @@
     return '<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M22 10H78C78 50 66 70 50 74C34 70 22 50 22 10Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M22 18C6 18 6 46 28 50M78 18C94 18 94 46 72 50" fill="none" stroke="currentColor" stroke-width="5"/><path d="M50 74V96M30 110H70V96H30Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M40 26H60" stroke="#d2ff00" stroke-width="6"/></svg>';
   }
 
-  Object.assign(LN, { rng, makeNoise, contours, contourPath, drawTopo, smoothClosed, blobPath, trackPath, trackPoints, trackSVG, helmetSVG, helmetInner, art, trophySVG, LIVERIES });
+  Object.assign(LN, { rng, makeNoise, contours, contourPath, drawTopo, smoothClosed, blobPath, trackPath, trackPoints, trackSVG, helmetSVG, helmetInner, helmetImg, art, artImg, trophySVG, LIVERIES });
 })();

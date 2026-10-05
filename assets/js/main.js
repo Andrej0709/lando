@@ -48,7 +48,7 @@
   }
 
   function menuHTML() {
-    const tiles = D.pages.map((p, i) => `<div class="menu-tile" data-i="${i}">${LN.art(p.art, p.seed, { livery: p.livery, dark: true, seed: p.seed })}<span class="lbl">${p.name}</span></div>`).join('');
+    const tiles = D.pages.map((p, i) => `<div class="menu-tile" data-i="${i}">${LN.artImg(p.art, p.seed, { livery: p.livery, dark: true, seed: p.seed })}<span class="lbl">${p.name}</span></div>`).join('');
     const links = D.pages.map((p, i) => `<a class="t-sans${p.key === page ? ' is-current' : ''}" data-i="${i}" href="${p.url}"><span class="w"><span class="wi">${p.name}</span></span></a>`).join('');
     const chips = D.socials.map((s) => `<a class="chip" href="${s.url}" target="_blank" rel="noopener">${s.name}</a>`).join('');
     return `<div class="menu" id="menu" aria-hidden="true" data-topo="rgba(244,244,237,.06)" data-topo-seed="9">
@@ -68,7 +68,7 @@
 
   function socialsHTML() {
     const kinds = [['crowd', 4], ['garage', 2], ['sun', 7], ['podium', 3], ['camera', 5]];
-    const phones = kinds.map(([k, s], i) => `<div class="phone" data-i="${i}"><span class="chip tag">${D.socials[i % 4].name}</span><div class="img">${LN.art(k, s)}</div></div>`).join('');
+    const phones = kinds.map(([k, s], i) => `<div class="phone" data-i="${i}"><span class="chip tag">${D.socials[i % 4].name}</span><div class="img">${LN.artImg(k, s)}</div></div>`).join('');
     const links = D.socials.map((s) => `<a class="lbl" href="${s.url}" target="_blank" rel="noopener">${s.name}</a>`).join('');
     return `<section class="socials sec">
       <h2 data-anim="words"><span class="t-sans">What's up</span><span class="t-serif">on socials</span></h2>
@@ -148,7 +148,7 @@
       D.helmets.forEach((h, i) => cols[i % 4].push(h));
       el.classList.add('hgrid');
       el.innerHTML = cols.map((c, i) => `<div class="hcol" data-parallax="${[0.08, -0.12, 0.04, -0.2][i]}">${c.map((h) =>
-        `<article class="hcard">${LN.helmetSVG(h.livery, h.year + h.name.length)}<p class="cap lbl">${h.name}<b>${h.year}</b></p></article>`).join('')}</div>`).join('');
+        `<article class="hcard">${LN.helmetImg(h.livery, h.year + h.name.length)}<p class="cap lbl">${h.name}<b>${h.year}</b></p></article>`).join('')}</div>`).join('');
     },
     seasons(el) {
       el.innerHTML = `<div class="tbl-wrap"><table class="tbl ${el.dataset.light ? 'tbl--light' : ''}"><thead><tr><th>Year</th><th>Finish</th><th>Podiums</th></tr></thead><tbody>${D.seasons.map((s) =>
@@ -236,9 +236,9 @@
     $$('[data-next-map]').forEach((el) => (el.innerHTML = LN.trackSVG(nextRace.seed, { w: 120, h: 60, width: 2 })));
     $$('[data-art]').forEach((el) => {
       const o = { livery: el.dataset.livery, dark: 'dark' in el.dataset, seed: +el.dataset.seed || 1 };
-      el.insertAdjacentHTML('afterbegin', LN.art(el.dataset.art, +el.dataset.seed || 1, o));
+      el.insertAdjacentHTML('afterbegin', LN.artImg(el.dataset.art, +el.dataset.seed || 1, o));
     });
-    $$('[data-helmet]').forEach((el) => el.insertAdjacentHTML('afterbegin', LN.helmetSVG(el.dataset.helmet, +el.dataset.seed || 3)));
+    $$('[data-helmet]').forEach((el) => el.insertAdjacentHTML('afterbegin', LN.helmetImg(el.dataset.helmet, +el.dataset.seed || 3)));
     $$('[data-laurel]').forEach((el) => el.insertAdjacentHTML('afterbegin', ICON.laurel));
     $$('[data-icon]').forEach((el) => el.insertAdjacentHTML('beforeend', ICON[el.dataset.icon] || ''));
   }
@@ -353,18 +353,21 @@
     }
     return [244, 244, 237];
   }
+  function applyHeader() {
+    if (!hdr || document.body.classList.contains('menu-open')) return;
+    const stack = document.elementsFromPoint(window.innerWidth / 2, 34);
+    const el = stack.find((n) => !n.closest('.hdr, .menu, .curtain, .toast'));
+    const [r, g, b] = bgOf(el);
+    const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    hdr.classList.toggle('is-dark', lum < 0.5);
+  }
   let hdrQueued = false;
   function updateHeader() {
     if (hdrQueued) return;
     hdrQueued = true;
     requestAnimationFrame(() => {
       hdrQueued = false;
-      if (!hdr || document.body.classList.contains('menu-open')) return;
-      const stack = document.elementsFromPoint(window.innerWidth / 2, 34);
-      const el = stack.find((n) => !n.closest('.hdr, .menu, .curtain, .toast'));
-      const [r, g, b] = bgOf(el);
-      const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-      hdr.classList.toggle('is-dark', lum < 0.5);
+      applyHeader();
     });
   }
 
@@ -457,7 +460,7 @@
     window.dispatchEvent(new Event('ln:reveal'));
     introAnim();
     if (HAS_GSAP) ScrollTrigger.refresh();
-    updateHeader();
+    applyHeader();
     if (location.hash) {
       const t = document.getElementById(location.hash.slice(1));
       if (t) setTimeout(() => (lenis ? lenis.scrollTo(t, { immediate: true }) : t.scrollIntoView()), 50);
@@ -588,7 +591,7 @@
     // image reveal + inner parallax
     $$('.shot .img, .camp .img, .sc .img, .oft-media .img').forEach((img) => {
       gsap.fromTo(img, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: img, start: 'top 92%' } });
-      const svg = img.querySelector('svg');
+      const svg = img.querySelector('img, svg');
       if (svg) gsap.fromTo(svg, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
@@ -634,10 +637,13 @@
     // HOME: journey background shifts from olive to cream
     const jr = $('.journey');
     if (jr) {
+      // text colour flips in one step where the background crosses mid-grey,
+      // so the copy never sits grey-on-grey
       gsap.timeline({ scrollTrigger: { trigger: jr, start: 'top 60%', end: 'bottom bottom', scrub: true } })
-        .to(jr, { backgroundColor: '#55584a', color: '#f4f4ed', ease: 'none', duration: 1 })
-        .to(jr, { backgroundColor: '#a7a89c', color: '#1d1f17', ease: 'none', duration: 1 })
-        .to(jr, { backgroundColor: '#f4f4ed', ease: 'none', duration: 1 });
+        .to(jr, { backgroundColor: '#55584a', ease: 'none', duration: 1 })
+        .to(jr, { backgroundColor: '#a7a89c', ease: 'none', duration: 1 })
+        .to(jr, { color: '#1d1f17', ease: 'steps(1)', duration: 0.5 }, 1.45)
+        .to(jr, { backgroundColor: '#f4f4ed', ease: 'none', duration: 1 }, 2);
       $$('.shot', jr).forEach((s) => {
         const sp = parseFloat(s.dataset.speed) || 0;
         gsap.to(s, { y: () => -sp * window.innerHeight, ease: 'none', scrollTrigger: { trigger: jr, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
@@ -699,6 +705,7 @@
     setupDemoLinks();
     prepIntro();
     setupAnimations();
+    applyHeader();
 
     const onScroll = () => updateHeader();
     if (lenis) lenis.on('scroll', onScroll);
