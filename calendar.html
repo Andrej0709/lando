@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 Calendar — Races, Sessions &amp; Results (fan-made design study)</title>
+  <meta name="description" content="The 2026 season: next race countdown, track visualiser, completed rounds and upcoming races. Unofficial fan-made design study.">
+  <meta name="theme-color" content="#111210">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    window.__curtainFallback = setTimeout(function () {
+      var c = document.querySelector('.curtain'); if (c) c.style.display = 'none';
+      document.body.classList.remove('is-loading');
+    }, 6000);
+  </script>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body data-page="calendar" class="is-loading" style="background:#111210">
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain-logo"><span class="t-serif">Lando</span><span class="t-sans">Norris</span></div>
+    <span class="curtain-count t-sans">00</span><span class="curtain-bar"></span>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="cal-hero sec" data-topo="rgba(244,244,237,.05)" data-topo-seed="23">
+      <h1 class="cal-title">
+        <span class="t-sans" data-intro="words">Upcoming</span>
+        <span class="t-serif" data-intro="words">2026 calendar</span>
+        <svg class="cal-slash" viewBox="0 0 200 300" aria-hidden="true"><path data-draw d="M170 10L80 150L120 140L30 290"/></svg>
+      </h1>
+      <div class="cal-bar" data-intro="fade">
+        <p class="body-m">The season is in full swing. Every round, every result, and what's coming next.</p>
+        <div><p class="lbl" style="opacity:.55;margin-bottom:6px">Next round</p><p class="v t-sans"><span data-next-round>18</span><sup>/24</sup></p></div>
+        <div><p class="lbl" style="opacity:.55;margin-bottom:6px">Wins in 2026</p><p class="v t-sans" data-season-wins>00</p></div>
+        <div class="cal-btns">
+          <a class="btn-ghost is-active" href="#visualiser">Track visualiser</a>
+          <a class="btn-ghost" href="#list">Calendar list</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT RACE + VISUALISER -->
+    <section class="next-race sec" id="visualiser">
+      <p class="lbl label-dash" style="margin-bottom:24px">Next race begins in</p>
+      <div class="countdown" data-render="countdown"></div>
+      <div data-render="next-race"></div>
+    </section>
+
+    <!-- LISTS -->
+    <section class="cal-list sec" id="list">
+      <div class="sec-head">
+        <h2 data-anim="words"><span class="t-sans">Completed</span><span class="t-serif">rounds</span></h2>
+        <p class="body-s" data-anim="fade">Finishing positions for every round run so far this year. NS: did not take part, DNS: did not start, DNF: did not finish.</p>
+      </div>
+      <div data-render="results"></div>
+
+      <div class="sec-head" style="margin-top:18vh">
+        <h2 data-anim="words"><span class="t-sans">Still</span><span class="t-serif">to come</span></h2>
+        <p class="body-s" data-anim="fade">The remaining rounds. Circuit glyphs are stylised and not to scale.</p>
+      </div>
+      <div data-render="upcoming"></div>
+    </section>
+
+    <!-- ALL RESULTS -->
+    <section class="all-results sec" data-topo="rgba(29,31,23,.08)" data-topo-seed="29">
+      <div class="sec-head sec-head--light">
+        <h2 data-anim="words"><span class="t-sans">Formula 1</span><span class="t-serif">all results</span></h2>
+        <p class="body-s" data-anim="fade">Championship finish and podium count for every completed Formula 1 season.</p>
+      </div>
+      <div data-render="seasons" data-light="1"></div>
+    </section>
+  </main>
+
+  <div data-partial="footer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/art.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/helmet3d.js"></script>
+</body>
+</html>

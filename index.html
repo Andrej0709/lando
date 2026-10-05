@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lando Norris — Formula 1 Driver (fan-made design study)</title>
+  <meta name="description" content="An unofficial, fan-made design study of a Formula 1 driver website. Every visual is generated in code.">
+  <meta name="theme-color" content="#282c20">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    window.__curtainFallback = setTimeout(function () {
+      var c = document.querySelector('.curtain'); if (c) c.style.display = 'none';
+      document.body.classList.remove('is-loading');
+    }, 6000);
+  </script>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body data-page="home" class="is-loading">
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain-logo"><span class="t-serif">Lando</span><span class="t-sans">Norris</span></div>
+    <span class="curtain-count t-sans">00</span><span class="curtain-bar"></span>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero sec" data-topo="rgba(29,31,23,.09)" data-topo-seed="4">
+      <svg class="hero-blob" viewBox="0 0 400 400" data-blob="6" data-parallax="-0.25" aria-hidden="true"></svg>
+      <h1 class="hero-name">
+        <span class="l1 t-serif" data-intro="words">Lando</span>
+        <span class="l2 t-sans" data-intro="words">Norris</span>
+      </h1>
+      <div class="hero-helmet" data-helmet3d="hero" aria-hidden="true"></div>
+      <p class="hero-hint lbl" data-intro="fade"><i></i>Hover the helmet to x-ray it</p>
+      <a class="next-card" href="calendar.html" data-intro="fade">
+        <span class="lbl">Next race</span>
+        <span class="map" data-next-map></span>
+        <span class="gp t-serif" data-next-name>Singapore GP</span>
+        <hr>
+        <span class="badge"><span data-laurel></span><span class="lbl">McLaren F1<br>since 2019</span></span>
+      </a>
+      <div class="hero-sub" data-intro="fade">
+        <p class="t-sans">2025 World Champion</p>
+        <p class="lbl" style="margin-top:6px">Formula 1 driver</p>
+        <span class="hero-scroll lbl"><i></i>Scroll</span>
+      </div>
+    </section>
+
+    <!-- PADDOCK MESSAGE (pinned) -->
+    <section class="msg sec" data-topo="rgba(244,244,237,.05)" data-topo-seed="12">
+      <div class="msg-pin">
+        <p class="msg-label lbl label-dash">From the paddock</p>
+        <div class="msg-rows" aria-hidden="true">
+          <div class="msg-row msg-row--serif t-serif"><span>Under the lights —</span><span>Under the lights —</span><span>Under the lights —</span><span>Under the lights —</span></div>
+          <div class="msg-row t-sans"><span>Next stop <span data-next-city>Singapore</span> —</span><span>Next stop <span data-next-city>Singapore</span> —</span><span>Next stop <span data-next-city>Singapore</span> —</span><span>Next stop <span data-next-city>Singapore</span> —</span></div>
+        </div>
+        <figure class="msg-card"><div class="img mono-img" data-art="portrait" data-seed="4"></div></figure>
+        <svg class="msg-scribble" viewBox="0 0 600 200" aria-hidden="true">
+          <path d="M30 140C70 50 130 30 160 80S200 170 250 120 310 30 350 70 390 150 440 110C480 80 530 70 570 100"/>
+          <path data-draw d="M140 172C240 154 380 152 540 164"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="mani sec">
+      <p class="t-sans" data-scrub>Born on kart tracks, raised on <span class="serif-word">speed.</span> Every corner a <span class="serif-word">question,</span> every lap an answer. Racing with a full <span class="serif-word">heart,</span> on and off the circuit.</p>
+    </section>
+
+    <!-- JOURNEY GALLERY -->
+    <section class="journey sec" aria-label="Gallery">
+      <div class="journey-sticky">
+        <p class="journey-copy t-serif"><span class="lbl">Since 2007</span>From a kart at seven years old to the sharp end of the Formula&nbsp;1 grid.</p>
+        <span class="journey-count t-sans">01</span>
+      </div>
+      <figure class="shot" style="--x:6%;--y:4%;--w:16vw" data-speed=".2"><div class="img" data-art="sun" data-seed="2"></div><figcaption class="lbl">Miami, 2024</figcaption></figure>
+      <figure class="shot" style="--x:70%;--y:3%;--w:20vw" data-speed=".45"><div class="img" data-art="podium" data-seed="3"></div><figcaption class="lbl">Abu Dhabi, 2024</figcaption></figure>
+      <figure class="shot" style="--x:40%;--y:14%;--w:12vw;--r:1" data-speed=".8"><div class="img" data-art="helmet" data-livery="contour" data-dark data-seed="1"></div><figcaption class="lbl">Helmet study, 2026</figcaption></figure>
+      <figure class="shot" style="--x:3%;--y:28%;--w:22vw;--r:3/4" data-speed=".35"><div class="img" data-art="night" data-seed="5"></div><figcaption class="lbl">Singapore, 2024</figcaption></figure>
+      <figure class="shot" style="--x:77%;--y:33%;--w:15vw" data-speed=".15"><div class="img" data-art="garage" data-seed="1"></div><figcaption class="lbl">Paddock, 2025</figcaption></figure>
+      <figure class="shot" style="--x:50%;--y:45%;--w:18vw;--r:4/3" data-speed=".55"><div class="img" data-art="crowd" data-seed="8"></div><figcaption class="lbl">Silverstone, 2025</figcaption></figure>
+      <figure class="shot" style="--x:14%;--y:57%;--w:14vw" data-speed=".3"><div class="img" data-art="sea" data-seed="4"></div><figcaption class="lbl">Monaco, 2025</figcaption></figure>
+      <figure class="shot" style="--x:66%;--y:63%;--w:21vw;--r:4/3" data-speed=".4"><div class="img" data-art="kart" data-seed="2"></div><figcaption class="lbl">Karting, 2014</figcaption></figure>
+      <figure class="shot" style="--x:30%;--y:75%;--w:16vw" data-speed=".2"><div class="img" data-art="track" data-seed="6"></div><figcaption class="lbl">Zandvoort, 2024</figcaption></figure>
+      <figure class="shot" style="--x:80%;--y:83%;--w:14vw" data-speed=".5"><div class="img" data-art="portrait" data-seed="7"></div><figcaption class="lbl">Media day, 2026</figcaption></figure>
+    </section>
+
+    <!-- ON / OFF TRACK -->
+    <section class="split sec">
+      <div class="split-media split-media--l" data-helmet="speedline" data-seed="4" aria-hidden="true"></div>
+      <div class="split-media split-media--r" aria-hidden="true"><div class="img" data-art="profile" data-seed="2"></div></div>
+      <div class="split-cols">
+        <a class="split-col split-col--on" href="on-track.html">
+          <h2 data-anim="words"><span class="t-serif">On</span><span class="t-sans">Track</span></h2>
+          <p>Latest results, career numbers and moments from the circuit.</p>
+          <span class="sq-btn" data-icon="arrow"></span>
+        </a>
+        <a class="split-col split-col--off" href="off-track.html">
+          <h2 data-anim="words"><span class="t-serif">Off</span><span class="t-sans">Track</span></h2>
+          <p>Projects, hobbies, shoots and everything that happens between race weekends.</p>
+          <span class="sq-btn" data-icon="arrow"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- HELMETS -->
+    <section class="helmets sec">
+      <div class="helmets-hero"><div class="img" data-art="helmet" data-livery="contour" data-dark data-seed="6"></div></div>
+      <div class="helmets-head">
+        <h2 data-anim="words"><span class="t-sans">Helmets</span><span class="t-serif">Hall of fame</span></h2>
+        <p class="body-s" data-anim="fade">Every season brings a new canvas: bold one-offs, home-race specials and the ever-evolving season lid. Each livery here is an original design drawn in code for this study.</p>
+      </div>
+      <div data-render="helmets"></div>
+      <div class="helmets-cta">
+        <p class="t-serif" data-anim="words">More helmets and highlights<br>from the track</p>
+        <a class="btn-lime" href="on-track.html"><span class="roll"><span data-t="View on track">View on track</span></span><span data-icon="arrow"></span></a>
+      </div>
+    </section>
+
+    <!-- STORE -->
+    <section class="store sec" id="store">
+      <div class="store-grid">
+        <div class="store-copy">
+          <p class="lbl label-dash">Lando store</p>
+          <h2 data-anim="words"><span class="t-sans">World</span><span class="t-sans">Drivers'</span><span class="t-serif">Champion</span></h2>
+          <p class="body-s" data-anim="fade">A capsule built around a title-winning season: heavyweight hoodies, collector tees and foil details made for race day and kept long after it.</p>
+          <a class="btn-lime" href="#" data-demo><span class="roll"><span data-t="Visit the store">Visit the store</span></span><span data-icon="arrow"></span></a>
+        </div>
+        <div class="store-collage" aria-hidden="true">
+          <div class="sc sc-1"><div class="img" data-art="hoodie" data-seed="1"></div></div>
+          <div class="sc sc-2"><div class="img" data-art="foil" data-seed="2"></div></div>
+          <div class="sc sc-3"><div class="img" data-art="tee" data-seed="3"></div></div>
+          <div class="sc sc-4"><div class="img" data-art="portrait" data-seed="9"></div></div>
+          <div class="sc sc-5"><span class="foil-text">N°1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="partners sec" data-topo="rgba(29,31,23,.08)" data-topo-seed="21">
+      <svg class="partners-swoosh" viewBox="0 0 1040 320" aria-hidden="true"><path data-draw d="M40 260C140 60 260 40 300 140S260 300 380 260 560 60 640 140 700 300 820 200C880 150 940 120 1000 160"/></svg>
+      <div class="partners-head">
+        <h2 data-anim="words"><span class="t-sans">Partners</span><span class="t-serif">&amp;Campaigns</span></h2>
+        <p class="body-s" data-anim="fade">Collaborations with brands that care about performance as much as he does, from the garage to the studio. The wordmarks below are fictional placeholders.</p>
+      </div>
+      <div class="logos" data-render="partners"></div>
+      <div class="campaigns">
+        <article class="camp"><div class="img" data-art="studio" data-seed="3"></div><div class="camp-meta"><h3 class="t-sans">Night shoot</h3><span class="lbl">Campaign · 2026</span></div></article>
+        <article class="camp"><div class="img" data-art="garage" data-seed="5"></div><div class="camp-meta"><h3 class="t-sans">Paddock style</h3><span class="lbl">Editorial · 2025</span></div></article>
+        <article class="camp"><div class="img" data-art="golf" data-seed="2"></div><div class="camp-meta"><h3 class="t-sans">Weekend off</h3><span class="lbl">Film · 2025</span></div></article>
+      </div>
+    </section>
+  </main>
+
+  <div data-partial="socials"></div>
+  <div data-partial="footer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/art.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/helmet3d.js"></script>
+</body>
+</html>

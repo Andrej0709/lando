@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On Track — Results, Stats &amp; Career (fan-made design study)</title>
+  <meta name="description" content="Results, career statistics, race wins and the next race countdown. Unofficial fan-made design study.">
+  <meta name="theme-color" content="#111210">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    window.__curtainFallback = setTimeout(function () {
+      var c = document.querySelector('.curtain'); if (c) c.style.display = 'none';
+      document.body.classList.remove('is-loading');
+    }, 6000);
+  </script>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body data-page="on-track" class="is-loading" style="background:#111210">
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain-logo"><span class="t-serif">Lando</span><span class="t-sans">Norris</span></div>
+    <span class="curtain-count t-sans">00</span><span class="curtain-bar"></span>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="ot-hero sec" data-topo="rgba(244,244,237,.05)" data-topo-seed="14">
+      <div class="ot-helmet" data-helmet3d="gold" aria-hidden="true"></div>
+      <h1 class="ot-title"><span class="t-serif" data-intro="words">On</span><span class="t-sans" data-intro="words">Track</span></h1>
+      <div class="ot-info lbl" data-intro="fade"><span>Lando Norris</span><span><span data-age>26</span> y.o</span><span>Bristol, UK</span></div>
+      <div class="ot-intro" data-intro="fade">
+        <p class="lbl label-dash">Full send, every weekend</p>
+        <p class="body-m">A McLaren driver since his 2019 debut, now racing as a world champion, and still chasing the <span class="hl">next tenth</span> every time the lights go out.</p>
+      </div>
+      <div class="race-strip" data-render="race-strip" data-intro="fade"></div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="mani mani--black sec">
+      <p class="t-sans" data-scrub>Lights out, <span class="serif-word">elbows</span> out. Learning on Saturdays, <span class="serif-word">delivering</span> on Sundays, and giving everything from the first lap to the <span class="serif-word">flag.</span></p>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats sec">
+      <div class="stats-big">
+        <div class="stats-num t-sans" data-career="podiums">0</div>
+        <div class="t-sans unit">Podiums</div>
+      </div>
+      <div class="stats-grid">
+        <h3><span class="t-sans">F1 career</span><br><span class="t-serif hl">since 2019</span></h3>
+        <div class="stat"><p class="lbl">Grand Prix wins</p><p class="n t-sans" data-career="wins" data-pad="2">00</p></div>
+        <div class="stat"><p class="lbl">F1 seasons</p><p class="n t-sans" data-career="seasons" data-pad="2">00</p></div>
+        <div class="stat"><p class="lbl">World titles</p><p class="n t-sans" data-career="titles" data-pad="2">00</p></div>
+      </div>
+      <p class="lbl" style="opacity:.45;margin-top:18px">Career totals after round 17 of 2026</p>
+      <div class="seasons">
+        <h3><span class="t-sans">Season</span><br><span class="t-serif hl">by season</span></h3>
+        <div data-render="seasons"></div>
+      </div>
+    </section>
+
+    <!-- WINS -->
+    <section class="highlights sec">
+      <div class="sec-head">
+        <h2 data-anim="words"><span class="t-sans">F1 result</span><span class="t-serif">highlights</span></h2>
+        <p class="body-s" data-anim="fade">Every Grand Prix victory so far, from the breakthrough in Miami to a title-winning season and beyond.</p>
+      </div>
+      <div data-render="wins"></div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="proj proj--black sec" style="padding-top:4vh">
+      <div class="collage" style="height:min(115vh,1050px)">
+        <figure class="shot" style="--x:4%;--y:2%;--w:24vw;--r:4/3" data-parallax=".1"><div class="img" data-art="night" data-seed="9"></div><figcaption class="lbl">Singapore, 2024</figcaption></figure>
+        <figure class="shot" style="--x:62%;--y:0%;--w:16vw" data-parallax=".3"><div class="img" data-art="podium" data-seed="6"></div><figcaption class="lbl">Miami, 2024</figcaption></figure>
+        <p class="quote" style="left:30%;top:42%">Qualifying is a conversation with the limit. Sunday is the answer.</p>
+        <figure class="shot" style="--x:74%;--y:46%;--w:20vw;--r:3/4" data-parallax=".2"><div class="img" data-art="crowd" data-seed="3"></div><figcaption class="lbl">Silverstone, 2025</figcaption></figure>
+        <figure class="shot" style="--x:10%;--y:60%;--w:15vw" data-parallax=".4"><div class="img mono-img" data-art="garage" data-seed="2"></div><figcaption class="lbl">Abu Dhabi, 2025</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- JUNIOR CAREER (horizontal) -->
+    <section class="juniors sec">
+      <div class="juniors-pin">
+        <div class="sec-head">
+          <h2 data-anim="words"><span class="t-sans">Pre-F1 career</span><span class="t-serif">2007–2018</span></h2>
+          <p class="body-s" data-anim="fade">Before Formula 1 came a decade of karting and junior single-seaters, and a trophy cabinet that filled up fast.</p>
+        </div>
+        <div class="jtrack" data-render="juniors"></div>
+      </div>
+    </section>
+
+    <!-- NEXT RACE -->
+    <section class="next-race sec" id="next">
+      <p class="lbl label-dash" style="margin-bottom:24px">Next race begins in</p>
+      <div class="countdown" data-render="countdown"></div>
+      <div data-render="next-race"></div>
+    </section>
+
+    <!-- UPCOMING -->
+    <section class="upcoming sec">
+      <div class="sec-head">
+        <h2 data-anim="words"><span class="t-sans">Upcoming</span><span class="t-serif">2026 schedule</span></h2>
+        <p class="body-s" data-anim="fade">The run to the end of the season. The calendar page has every round and result.</p>
+      </div>
+      <div data-render="upcoming" data-limit="5"></div>
+      <a class="btn-lime" href="calendar.html" style="margin-top:40px"><span class="roll"><span data-t="View full schedule">View full schedule</span></span><span data-icon="arrow"></span></a>
+    </section>
+
+    <!-- HELMETS -->
+    <section class="helmets sec" style="padding-top:14vh">
+      <div class="helmets-head" style="margin-top:0">
+        <h2 data-anim="words"><span class="t-sans">Helmets</span><span class="t-serif">Hall of fame</span></h2>
+        <p class="body-s" data-anim="fade">One-off specials and season lids, each one an original livery generated in code.</p>
+      </div>
+      <div data-render="helmets"></div>
+    </section>
+  </main>
+
+  <div data-partial="socials"></div>
+  <div data-partial="footer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/art.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/helmet3d.js"></script>
+</body>
+</html>
