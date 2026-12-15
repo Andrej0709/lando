@@ -1,1 +1,26 @@
-{"skill": "c088a724.99add029", "harness": "1.1", "name": "Already Late Clock", "prompt": "An iPhone widget that is a clock in the style of a crowned luxury watch picture: black ground, white scrambled numerals, a crown mark and the words 'Who cares, I'm already late', with hands that really move and show the time.", "look": {"level": 4, "style": "Scrambled dial", "idea": "The real time on a joking scrambled dial", "hero": "white hands over a ring of scrambled numerals", "archetype": "arc", "palette": "pure black ground, white ink, gray hand stripe; same in dark mode", "type": "rounded"}, "hosts": [], "location": false, "settings": [], "connector": null, "updates": [{"kind": "clock", "origin": "inferred", "every": 1}]}
+{
+ "skill": "c088a724.75cf76cb",
+ "harness": "1.1",
+ "name": "Already Late Clock",
+ "prompt": "An iPhone widget that is a clock in the style of a crowned luxury watch picture: black ground, white scrambled numerals, a crown mark and the words 'Who cares, I'm already late', with hands that really move and show the time.",
+ "look": {
+  "level": 4,
+  "style": "Scrambled dial",
+  "idea": "The real time on a joking scrambled dial",
+  "hero": "white hands over a ring of scrambled numerals",
+  "archetype": "arc",
+  "palette": "pure black ground, white ink, gray hand stripe; same in dark mode",
+  "type": "rounded"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1
+  }
+ ]
+}

@@ -44,7 +44,12 @@ widget = {
     const pin = (...kids) => ZStack({ ...root, align: "topLeading", frameAlign: "topLeading" }, kids);
     const words = (x, y, w, font, h, o = {}) => at("Who cares,\nI'm already late", x, y, w, h, { font, weight: "bold", lineLimit: 2, accentable: true, ...o });
     const left = (s, x, y, w, h, o) => Text(s, { width: w, height: h, lineLimit: 1, color: INK, offset: { x, y }, ...o });
-    if (f === "small") return pin(crown(W / 2, H / 2 - 22, 28), dial(ctx, W / 2, H / 2, 50, FOUR, [15, 20]));
+    if (f === "small") { const { h, m } = clockOf(ctx), cx = W / 2, cy = 98;   // like the picture: crown, words, hands, numerals tossed below
+      const low = [["10", 38, 134, -14], ["2", 66, 138, 8], ["5", 96, 132, -6], ["12", 124, 136, 12]];
+      return pin(crown(cx, 30, 17), at("Who cares,\nI'm already late", cx, 55, 122, 38, { font: 13, weight: "bold", lineLimit: 2, accentable: true }),
+        low.map(([n, x, y, tilt]) => at(n, x, y, 28, 20, { font: 17, weight: "bold", rotation: tilt })),
+        hand(cx, cy, 30, (h % 12) * 30 + m * 0.5, 17, 5, 5, 3, "Time " + sayTime(ctx)),
+        hand(cx, cy, 30, m * 6, 26, 6, 3.5, 0)); }
     if (f === "medium") { const R = 48, cx = W - 20 - 10 - R, lw = cx - R - 32 - 20;
       return pin(crown(20 + 24, 20 + 20, 34), left("Who cares,\nI'm already\nlate", 20, 64, lw, 78, { font: 20, weight: "bold", lineLimit: 3, accentable: true }),
         dial(ctx, cx, H / 2, R, FOUR, [13, 17])); }
