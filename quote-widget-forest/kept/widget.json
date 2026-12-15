@@ -1,8 +1,8 @@
 {
- "skill": "c088a724.93552414",
+ "skill": "c088a724.39f0c31b",
  "harness": "1.1",
  "name": "Citat dana",
- "prompt": "napravi mi widget za iphone koji ce da ima neku dark estetiku, u batman fazonu i da mi svaki dan daje neki novi motivational quote i da pise ko je to rekao itd. Pozadina: tamna, kao slika neke šume i planina.",
+ "prompt": "napravi mi widget za iphone koji ce da ima neku dark estetiku, u batman fazonu i da mi svaki dan daje neki novi motivational quote i da pise ko je to rekao itd. Pozadina: tamna, kao slika neke šume i planina. Tekst na engleskom.",
  "look": {
   "level": 3,
   "style": "Night ridges",
@@ -12,7 +12,9 @@
   "palette": "black and white: black sky, dark rock peaks with moonlit gray snow, silver accent",
   "type": "default, quote semibold"
  },
- "hosts": ["raw.githubusercontent.com"],
+ "hosts": [
+  "raw.githubusercontent.com"
+ ],
  "location": false,
  "settings": [],
  "connector": null,

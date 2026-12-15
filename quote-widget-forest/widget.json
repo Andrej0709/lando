@@ -1,8 +1,8 @@
 {
- "skill": "c088a724.39f0c31b",
+ "skill": "c088a724.0cf09c5a",
  "harness": "1.1",
  "name": "Citat dana",
- "prompt": "napravi mi widget za iphone koji ce da ima neku dark estetiku, u batman fazonu i da mi svaki dan daje neki novi motivational quote i da pise ko je to rekao itd. Pozadina: tamna, kao slika neke šume i planina.",
+ "prompt": "napravi mi widget za iphone koji ce da ima neku dark estetiku, u batman fazonu i da mi svaki dan daje neki novi motivational quote i da pise ko je to rekao itd. Pozadina: tamna, kao slika neke šume i planina. Tekst na engleskom.",
  "look": {
   "level": 3,
   "style": "Night ridges",
