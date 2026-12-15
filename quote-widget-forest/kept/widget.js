@@ -110,8 +110,11 @@ const bigColumn = (day, q, h, k) => HStack({ spacing: 16, align: "top", maxWidth
     k ? t(k === 1 ? "Juče" : "Prethodnih dana", 15, "semibold", { color: GRAY, padding: { bottom: 8 }, ...LEFT }) : null,
     k ? earlier(day, 0, k) : null));
 
+// The person's own photo of the peaks at night, with a black veil so the words read over the snow.
+const PHOTO = "https://raw.githubusercontent.com/Andrej0709/lando/1cda8ab0cd5a1a78ab9590c1e252a5a69d5600ae/quote-widget-forest/bg-mountains.jpg";
 const frame = (ctx, content) => ZStack({ containerBackground: { linear: [SKY_TOP, SKY_LOW], from: "top", to: "bottom" }, fullBleed: true, padding: 0, tint: GOLD, color: INK, lineGap: 3, ...FULL },
-  scene(ctx.width, ctx.height, ctx.family === "large" ? ctx.height * 0.75 : ctx.family === "extraWide" ? ctx.height * 0.5 : ctx.height),
+  Image(PHOTO, { mode: "fill", width: ctx.width, height: ctx.height, label: "Planinski vrhovi noću" }),
+  Rectangle({ fill: { linear: ["#00000059", "#000000A6"], from: "top", to: "bottom" }, width: ctx.width, height: ctx.height }),
   VStack({ padding: 20, ...FULL }, content));
 
 widget = {
