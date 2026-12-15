@@ -66,26 +66,27 @@ const QUOTES = [
 const N = QUOTES.length;
 const quoteOn = day => QUOTES[((day * 7) % N + N) % N];
 
-const SKY_TOP = "#1B2740", SKY_LOW = "#0E1524", INK = "#F3F1EA", GRAY = "#F3F1EAB3", MUTED = "#F3F1EA99", MOON = "#ECE3C4", GOLD = "#E9CB7A";
+const SKY_TOP = "#000000", SKY_LOW = "#0E0E10", INK = "#F2F2F2", GRAY = "#F2F2F2B3", MUTED = "#F2F2F299", MOON = "#D8D8DB", GOLD = "#CDCDD2";
 const t = (s, font, weight, o = {}) => Text(String(s), { font, weight, color: INK, lineLimit: 1, ...o });
 const LEFT = { maxWidth: "infinity", frameAlign: "leading" };
 
-// The night landscape: far ridge, near ridge, and a line of pines along the bottom.
-const PINES = (() => {
-  const n = 16, d = [["M", 0, 1], ["L", 0, 0.9]];
-  for (let i = 0; i < n; i++) {
-    const x = i / n, tip = 0.66 + ((i * 37) % 7) * 0.018;
-    d.push(["L", x + 0.18 / n, 0.86], ["L", x + 0.5 / n, tip], ["L", x + 0.82 / n, 0.86], ["L", x + 1 / n, 0.9]);
-  }
-  d.push(["L", 1, 1], ["Z"]);
-  return d;
-})();
-const FAR = [["M", 0, 0.62], ["L", 0.1, 0.5], ["L", 0.2, 0.57], ["L", 0.34, 0.4], ["L", 0.47, 0.55], ["L", 0.6, 0.45], ["L", 0.74, 0.58], ["L", 0.87, 0.46], ["L", 1, 0.56], ["L", 1, 1], ["L", 0, 1], ["Z"]];
-const NEAR = [["M", 0, 0.74], ["L", 0.14, 0.63], ["L", 0.28, 0.72], ["L", 0.44, 0.6], ["L", 0.6, 0.73], ["L", 0.78, 0.64], ["L", 1, 0.72], ["L", 1, 1], ["L", 0, 1], ["Z"]];
-const scene = (w, h) => ZStack({ width: w, height: h },
-  Path({ d: FAR, fill: "#17213A", width: w, height: h }),
-  Path({ d: NEAR, fill: "#111A2C", width: w, height: h }),
-  Path({ d: PINES, fill: "#0A0F1A", width: w, height: h }));
+// The night landscape, black and white: 2 rocky peaks on a black sky, moonlit snow on their faces, a dark slope in front.
+const P = pts => [["M", pts[0][0], pts[0][1]], ...pts.slice(1).map(([x, y]) => ["L", x, y]), ["Z"]];
+const BACK = P([[0.3, 1], [0.36, 0.7], [0.42, 0.64], [0.47, 0.6], [0.52, 0.55], [0.57, 0.56], [0.62, 0.6], [0.68, 0.64], [0.74, 0.66], [0.8, 0.65], [0.88, 0.7], [1, 0.74], [1, 1]]);
+const FRONT = P([[0, 0.74], [0.05, 0.69], [0.1, 0.63], [0.15, 0.58], [0.19, 0.55], [0.23, 0.57], [0.28, 0.63], [0.35, 0.69], [0.42, 0.74], [0.5, 0.72], [0.57, 0.79], [0.66, 0.85], [0.8, 0.88], [1, 0.93], [1, 1], [0, 1]]);
+const SNOW = [
+  P([[0.19, 0.55], [0.15, 0.58], [0.09, 0.66], [0.02, 0.73], [0, 0.77], [0, 0.8], [0.07, 0.75], [0.13, 0.68], [0.17, 0.62]]),
+  P([[0.19, 0.55], [0.22, 0.6], [0.2, 0.67], [0.25, 0.65], [0.27, 0.61], [0.23, 0.57]]),
+  P([[0.08, 0.78], [0.16, 0.73], [0.22, 0.75], [0.14, 0.8], [0.06, 0.83]]),
+  P([[0.52, 0.55], [0.57, 0.56], [0.63, 0.61], [0.67, 0.66], [0.63, 0.67], [0.59, 0.62], [0.55, 0.59]]),
+  P([[0.74, 0.66], [0.8, 0.65], [0.86, 0.69], [0.82, 0.71], [0.77, 0.69]]),
+];
+const SLOPE = P([[0, 0.9], [0.25, 0.86], [0.5, 0.9], [0.75, 0.87], [1, 0.9], [1, 1], [0, 1]]);
+const scene = (w, full, h = full) => VStack({ spacing: 0, width: w, height: full }, Spacer({ minLength: 0 }), ZStack({ width: w, height: h },
+  Path({ d: BACK, fill: "#18181B", width: w, height: h }),
+  Path({ d: FRONT, fill: "#202023", width: w, height: h }),
+  SNOW.map((d, i) => Path({ d, fill: i % 2 ? "#3C3C41" : "#4B4B51", width: w, height: h })),
+  Path({ d: SLOPE, fill: "#0B0B0C", width: w, height: h })));
 
 // The moon, with the quote mark cut into it.
 const moon = d => ZStack({ width: d, height: d }, Circle({ fill: MOON }), Icon("quotes", { font: d >= 56 ? 28 : 17, style: "fill", color: SKY_LOW, label: "Citat dana" }));
@@ -110,7 +111,7 @@ const bigColumn = (day, q, h, k) => HStack({ spacing: 16, align: "top", maxWidth
     k ? earlier(day, 0, k) : null));
 
 const frame = (ctx, content) => ZStack({ containerBackground: { linear: [SKY_TOP, SKY_LOW], from: "top", to: "bottom" }, fullBleed: true, padding: 0, tint: GOLD, color: INK, lineGap: 3, ...FULL },
-  scene(ctx.width, ctx.height),
+  scene(ctx.width, ctx.height, ctx.family === "large" ? ctx.height * 0.75 : ctx.family === "extraWide" ? ctx.height * 0.5 : ctx.height),
   VStack({ padding: 20, ...FULL }, content));
 
 widget = {
@@ -133,9 +134,9 @@ widget = {
     if (f === "extraWide") {
       const col = (ctx.width - 40 - 32) / 2;
       return frame(ctx, HStack({ spacing: 32, align: "top", ...FULL },
-        VStack({ spacing: 0, width: col, height: h }, bigColumn(day, q, h, 1)),
+        VStack({ spacing: 0, width: col, height: h }, bigColumn(day, q, h, 0)),
         VStack({ align: "leading", spacing: 0, width: col, height: h },
-          t("Ranije", 15, "semibold", { color: GRAY, ...LEFT, padding: { bottom: 8 } }), earlier(day, 1, 3), Spacer({ minLength: 0 }))));
+          t("Prethodnih dana", 15, "semibold", { color: GRAY, ...LEFT, padding: { bottom: 8 } }), earlier(day, 0, 3), Spacer({ minLength: 0 }))));
     }
     return frame(ctx, bigColumn(day, q, h, f === "extraLarge" ? 2 : 1));
   },
